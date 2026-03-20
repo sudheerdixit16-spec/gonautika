@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoNautika</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080E1C;--bg2:#0F1824;--bg3:#162030;--bg4:#1E2D42;--bg5:#243449;
+  --y:#F5C200;--yd:#D4A800;--yg:rgba(245,194,0,0.13);--yb:rgba(245,194,0,0.38);
+  --b1:rgba(255,255,255,0.06);--b2:rgba(255,255,255,0.13);--b3:rgba(255,255,255,0.22);
+  --t1:#EDF2FF;--t2:#90A3C4;--t3:#4A6080;
+  --av-bg:rgba(20,55,110,0.7);--av-bd:#2A5090;--av-tx:#7EB8E8;
+  --sl-bg:#F5C200;--sl-bd:#D4A800;--sl-tx:#071529;
+  --tk-bg:#131E2D;--tk-bd:rgba(255,255,255,0.05);--tk-tx:#2A3A50;
+  --ok:#22C55E;--rd:#EF4444;
+}
+html,body{height:100%;background:#050A14;}
+body{display:flex;align-items:flex-start;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--t1);}
+.app{width:100%;max-width:400px;background:var(--bg);border:1px solid var(--b2);border-radius:22px;overflow:hidden;min-height:600px;}
+.sc{display:none;flex-direction:column;}
+.sc.on{display:flex;}
+
+/* ── BOTTOM NAV ── */
+.bnav{display:flex;background:var(--bg2);border-top:1px solid var(--b1);}
+.nb{flex:1;padding:10px 4px 8px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--t3);}
+.nb.on{color:var(--y);}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--y);display:none;}
+.nb.on .ndot{display:block;}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--bg2);border-bottom:1px solid var(--b1);}
+.logo{font-size:18px;font-weight:700;letter-spacing:-0.3px;color:var(--t1);}
+.logo span{color:var(--y);}
+.hbk{width:30px;height:30px;border-radius:50%;border:1px solid var(--b2);background:var(--bg3);color:var(--t2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hbk:hover{border-color:var(--y);color:var(--y);}
+.htitle{font-size:14px;font-weight:600;color:var(--t1);}
+.hsub{font-size:11px;color:var(--t3);margin-top:1px;}
+
+/* ── BUTTONS ── */
+.byel{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px;background:var(--y);color:#071529;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;}
+.byel:hover{background:var(--yd);}
+.bdark{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px;background:var(--bg4);color:var(--t1);border:1px solid var(--b2);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;}
+.bdark:hover{border-color:var(--y);}
+.bout{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;background:transparent;color:var(--t2);border:1px solid var(--b2);border-radius:10px;font-size:13px;cursor:pointer;}
+.bout:hover{border-color:var(--y);color:var(--y);}
+
+/* ── SEARCH ── */
+.hero{background:var(--bg2);padding:15px 15px 13px;border-bottom:1px solid var(--b1);}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--yg);border:1px solid var(--yb);color:var(--y);font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:9px;}
+.hero-h{font-size:20px;font-weight:700;color:var(--t1);line-height:1.3;}
+.scard{padding:14px;background:var(--bg3);border-bottom:1px solid var(--b1);}
+.trow{display:flex;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:13px;border:1px solid var(--b1);}
+.topt{flex:1;padding:6px;border:none;background:none;border-radius:6px;font-size:13px;cursor:pointer;color:var(--t3);}
+.topt.on{background:var(--bg3);color:var(--y);font-weight:600;border:1px solid var(--b2);}
+.rrow{display:flex;align-items:center;gap:7px;margin-bottom:12px;}
+.ddw{position:relative;flex:1;}
+.ddb{background:var(--bg);border:1px solid var(--b2);border-radius:10px;padding:10px 11px;cursor:pointer;}
+.ddb:hover{border-color:var(--y);}
+.ddl{font-size:10px;color:var(--t3);}
+.ddv{font-size:15px;font-weight:700;color:var(--y);margin:2px 0;}
+.dds{font-size:11px;color:var(--t2);}
+.dda{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:8px;pointer-events:none;}
+.ddm{position:absolute;top:calc(100%+4px);left:0;right:0;background:var(--bg2);border:1px solid var(--b2);border-radius:10px;z-index:200;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,0.6);}
+.ddi{padding:10px 13px;cursor:pointer;font-size:13px;color:var(--t1);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b1);}
+.ddi:last-child{border-bottom:none;}
+.ddi:hover,.ddi.on{background:var(--bg3);}
+.ddi.on{color:var(--y);}
+.ddc{font-size:11px;color:var(--t3);background:var(--bg3);padding:2px 6px;border-radius:4px;}
+.swb{width:32px;height:32px;border-radius:50%;border:1px solid var(--b2);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.swb:hover{border-color:var(--y);}
+.swb svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.drow{display:flex;gap:8px;margin-bottom:12px;}
+.dateb{flex:1;background:var(--bg);border:1px solid var(--b2);border-radius:10px;padding:10px 11px;cursor:pointer;position:relative;}
+.dateb:hover{border-color:var(--y);}
+.dateb.dim{opacity:0.35;pointer-events:none;}
+.dl{font-size:10px;color:var(--t3);margin-bottom:2px;}
+.dv{font-size:13px;font-weight:600;color:var(--t1);}
+.calov{position:absolute;top:calc(100%+6px);left:0;width:252px;background:var(--bg2);border:1px solid var(--b2);border-radius:14px;z-index:300;padding:13px;box-shadow:0 10px 32px rgba(0,0,0,0.7);}
+.calov.right{left:auto;right:0;}
+.calhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.calmo{font-size:13px;font-weight:600;color:var(--t1);}
+.calnv{width:24px;height:24px;border-radius:50%;border:1px solid var(--b1);background:var(--bg3);cursor:pointer;font-size:13px;color:var(--t2);display:flex;align-items:center;justify-content:center;}
+.calnv:hover{border-color:var(--y);color:var(--y);}
+.cdns{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px;}
+.cdn{font-size:9px;color:var(--t3);text-align:center;}
+.ccs{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:5px;cursor:pointer;color:var(--t2);}
+.cc:hover:not(.cce):not(.ccp){background:var(--bg3);color:var(--t1);}
+.cce,.ccp{cursor:default;color:var(--t3);opacity:0.4;}
+.ccsel{background:var(--y)!important;color:#071529!important;font-weight:700;}
+.cctoday{border:1px solid var(--yb);}
+.prow{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--b2);border-radius:10px;padding:10px 13px;margin-bottom:13px;}
+.pl{font-size:13px;color:var(--t1);}
+.pl span{font-size:10px;color:var(--t3);display:block;margin-top:1px;}
+.pctl{display:flex;align-items:center;gap:9px;}
+.pbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--b2);background:var(--bg3);color:var(--y);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.pbtn:hover{border-color:var(--y);}
+.pnum{font-size:15px;font-weight:700;color:var(--y);min-width:18px;text-align:center;}
+.offers{padding:13px;background:var(--bg3);}
+.slbl{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{padding:4px 10px;background:var(--yg);border:1px solid var(--yb);border-radius:18px;font-size:11px;color:var(--y);}
+
+/* ── RESULTS ── */
+.rstrip{padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--b1);}
+.flist{padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--bg);}
+.fc{background:var(--bg2);border:1px solid var(--b1);border-radius:14px;padding:13px;cursor:pointer;}
+.fc:hover{border-color:var(--b2);}
+.fctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;}
+.fn{font-size:14px;font-weight:700;color:var(--t1);}
+.fs{font-size:11px;color:var(--t3);margin-top:1px;}
+.bdg{font-size:10px;padding:3px 8px;border-radius:18px;border:1px solid;flex-shrink:0;margin-left:8px;}
+.bdgy{background:var(--yg);color:var(--y);border-color:var(--yb);}
+.bdgb{background:rgba(74,144,217,0.1);color:#5BA8E8;border-color:rgba(74,144,217,0.3);}
+.fctimes{display:flex;align-items:center;margin-bottom:9px;}
+.ft{font-size:20px;font-weight:700;color:var(--t1);}
+.fmid{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 8px;}
+.fdur{font-size:10px;color:var(--t3);margin-bottom:4px;}
+.fln{width:100%;height:1px;background:var(--b2);position:relative;}
+.fdot{width:6px;height:6px;border-radius:50%;background:var(--y);border:2px solid var(--bg2);position:absolute;top:-3px;}
+.fcbot{display:flex;justify-content:space-between;align-items:flex-end;}
+.fpr{font-size:18px;font-weight:700;color:var(--y);}
+.fpl{font-size:10px;color:var(--t3);}
+.fav{font-size:10px;color:var(--t3);margin-bottom:4px;text-align:right;}
+.selb{background:var(--y);color:#071529;border:none;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;}
+.selb:hover{background:var(--yd);}
+.selb svg{width:10px;height:10px;stroke:#071529;fill:none;stroke-width:2.5;stroke-linecap:round;}
+
+/* ── SEAT MAP ── */
+.vtabs{display:flex;gap:6px;padding:10px 13px;border-bottom:1px solid var(--b1);background:var(--bg2);}
+.vtab{flex:1;padding:7px;border-radius:8px;border:1px solid var(--b1);background:var(--bg3);color:var(--t3);font-size:12px;cursor:pointer;text-align:center;font-weight:500;}
+.vtab.on{background:var(--yg);border-color:var(--yb);color:var(--y);font-weight:700;}
+.slegr{display:flex;gap:10px;padding:8px 13px;border-bottom:1px solid var(--b1);background:var(--bg2);flex-wrap:wrap;}
+.sleg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t3);}
+.sld{width:12px;height:12px;border-radius:3px;border:1px solid;flex-shrink:0;}
+.dkwrap{padding:12px;background:var(--bg);overflow-x:auto;}
+.dkscroll{display:inline-block;min-width:100%;}
+.dklbl{font-size:11px;font-weight:700;color:var(--y);margin-bottom:10px;padding:5px 10px;background:var(--bg2);border-radius:7px;border:1px solid var(--b1);display:inline-block;letter-spacing:.04em;}
+.colhdr{display:flex;gap:3px;margin-bottom:4px;}
+.ch{width:26px;flex-shrink:0;font-size:9px;color:var(--t3);text-align:center;font-weight:600;}
+.srow{display:flex;gap:3px;margin-bottom:3px;align-items:center;}
+.rlbl{font-size:9px;color:var(--t3);width:16px;text-align:right;margin-right:2px;flex-shrink:0;font-weight:500;}
+.seat{width:26px;height:22px;border-radius:4px;font-size:8.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid;cursor:default;font-weight:500;transition:none;}
+.seat.av{background:var(--av-bg);border-color:var(--av-bd);color:var(--av-tx);cursor:pointer;}
+.seat.av:hover{background:#2A5090;border-color:#4A90D9;color:#fff;}
+.seat.sl{background:var(--sl-bg);border-color:var(--sl-bd);color:var(--sl-tx);cursor:pointer;font-weight:700;}
+.seat.tk{background:var(--tk-bg);border-color:var(--tk-bd);color:var(--tk-tx);}
+.seat.gs{background:transparent;border:none;cursor:default;}
+.gap4{width:7px;flex-shrink:0;}
+.gap8{width:14px;flex-shrink:0;}
+.ssum{margin:0 12px 10px;padding:11px 13px;background:var(--bg2);border-radius:10px;border:1px solid var(--b2);}
+.ssrow{display:flex;justify-content:space-between;align-items:center;}
+.ssi{font-size:12px;color:var(--t2);}
+.ssi strong{display:block;font-size:11px;font-weight:600;color:var(--y);margin-top:2px;}
+.ssp{font-size:17px;font-weight:700;color:var(--y);}
+.ssn{font-size:10px;color:var(--t3);margin-top:5px;}
+.scta{padding:0 12px 13px;}
+
+/* ── FORM ── */
+.fbody{padding:13px;flex:1;background:var(--bg);}
+.fsec{margin-bottom:16px;}
+.fst{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--b1);}
+.ig{margin-bottom:8px;}
+.igl{font-size:11px;color:var(--t2);margin-bottom:3px;}
+.r2{display:flex;gap:7px;}.r2 .ig{flex:1;}
+input,select{width:100%;padding:8px 11px;border:1px solid var(--b2);border-radius:7px;font-size:13px;background:var(--bg2);color:var(--t1);}
+input:focus,select:focus{outline:none;border-color:var(--y);}
+select option{background:var(--bg2);}
+.farebox{background:var(--bg2);border-radius:10px;border:1px solid var(--b2);padding:12px;margin-bottom:11px;}
+.fr{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:var(--t2);}
+.fr.tot{font-weight:700;font-size:14px;color:var(--y);border-top:1px solid var(--b1);margin-top:5px;padding-top:8px;}
+
+/* ── CONFIRM ── */
+.cwrap{flex:1;padding:22px 15px 18px;display:flex;flex-direction:column;align-items:center;background:var(--bg);}
+.cicon{width:60px;height:60px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;margin-bottom:13px;}
+.tcard{width:100%;background:var(--bg2);border-radius:14px;border:1px solid var(--b2);padding:15px;margin-bottom:13px;}
+.trt{font-size:15px;font-weight:700;color:var(--t1);text-align:center;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid var(--b1);}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tlbl{font-size:10px;color:var(--t3);}
+.tval{font-size:13px;font-weight:600;color:var(--t1);}
+.barcode{width:100%;height:38px;margin-top:12px;display:flex;gap:2px;overflow:hidden;border-radius:3px;}
+.bbar{background:var(--y);opacity:0.22;}
+.cacts{display:flex;gap:8px;width:100%;}
+
+/* ── BOOKINGS ── */
+.bklist{flex:1;padding:10px;display:flex;flex-direction:column;gap:9px;background:var(--bg);}
+.bkcard{background:var(--bg2);border:1px solid var(--b1);border-radius:14px;overflow:hidden;}
+.bkcard:hover{border-color:var(--b2);}
+.bktop{padding:11px 13px;display:flex;justify-content:space-between;align-items:flex-start;}
+.bkr{font-size:14px;font-weight:700;color:var(--t1);}
+.bkm{font-size:11px;color:var(--t3);margin-top:2px;}
+.stp{font-size:10px;padding:3px 9px;border-radius:18px;font-weight:600;flex-shrink:0;border:1px solid;margin-left:8px;}
+.stok{background:rgba(34,197,94,0.1);color:var(--ok);border-color:rgba(34,197,94,0.25);}
+.stpd{background:var(--yg);color:var(--y);border-color:var(--yb);}
+.bkbot{padding:9px 13px;background:var(--bg3);border-top:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;}
+.bkpax{font-size:11px;color:var(--t3);}
+.bkprice{font-size:14px;font-weight:700;color:var(--y);}
+.bkvw{padding:5px 12px;border:1px solid var(--b2);color:var(--t2);border-radius:6px;font-size:11px;background:none;cursor:pointer;}
+.bkvw:hover{border-color:var(--y);color:var(--y);}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ════ SEARCH ════ -->
+<div id="pg-search" class="sc on">
+  <div class="hero">
+    <div class="logo" style="margin-bottom:11px;">Go<span>Nautika</span></div>
+    <div class="tag">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1C3.6 1 2 2.6 2 4.5c0 2.7 3.5 6.5 3.5 6.5S9 7.2 9 4.5C9 2.6 7.4 1 5.5 1z" stroke="#F5C200" stroke-width="1.3"/><circle cx="5.5" cy="4.5" r="1.1" fill="#F5C200"/></svg>
+      Andaman Islands
+    </div>
+    <div class="hero-h">Where are you<br>sailing today?</div>
+    <div style="height:12px;"></div>
+  </div>
+
+  <div class="scard">
+    <div class="trow">
+      <button class="topt on" id="ow" onclick="setTrip('one')">One way</button>
+      <button class="topt" id="rtb" onclick="setTrip('ret')">Return</button>
+    </div>
+    <div class="rrow">
+      <div class="ddw" id="fdw">
+        <div class="ddb" onclick="toggleDD('f')">
+          <div class="ddl">From</div>
+          <div class="ddv" id="fcode">PBL</div>
+          <div class="dds" id="fname">Port Blair</div>
+          <span class="dda">▾</span>
+        </div>
+        <div class="ddm" id="f-menu" style="display:none;"></div>
+      </div>
+      <button class="swb" onclick="swapPorts()">
+        <svg viewBox="0 0 14 14"><path d="M1 4h10M9 2l3 2-3 2M13 10H3M5 8l-3 2 3 2"/></svg>
+      </button>
+      <div class="ddw" id="tdw">
+        <div class="ddb" onclick="toggleDD('t')">
+          <div class="ddl">To</div>
+          <div class="ddv" id="tcode">HVL</div>
+          <div class="dds" id="tname">Havelock Island</div>
+          <span class="dda">▾</span>
+        </div>
+        <div class="ddm" id="t-menu" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="drow">
+      <div class="dateb" id="dep-box" onclick="openCal('dep')">
+        <div class="dl">Departure</div>
+        <div class="dv" id="dep-val">22 Mar, Sat</div>
+        <div class="calov" id="dep-cal" style="display:none;" onclick="event.stopPropagation()"></div>
+      </div>
+      <div class="dateb dim" id="ret-box" onclick="openCal('ret')">
+        <div class="dl">Return</div>
+        <div class="dv" id="ret-val">Add date</div>
+        <div class="calov right" id="ret-cal" style="display:none;" onclick="event.stopPropagation()"></div>
+      </div>
+    </div>
+    <div class="prow">
+      <div class="pl">Passengers<span>Adult · all ages</span></div>
+      <div class="pctl">
+        <button class="pbtn" onclick="chPax(-1)">−</button>
+        <span class="pnum" id="pnum">2</span>
+        <button class="pbtn" onclick="chPax(1)">+</button>
+      </div>
+    </div>
+    <button class="byel" onclick="goResults()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#071529" stroke-width="2.2" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.2"/><path d="M9.5 9.5l3 3"/></svg>
+      Search ferries
+    </button>
+  </div>
+
+  <div class="offers">
+    <div class="slbl">Offers</div>
+    <div class="chips">
+      <span class="chip">NAUTIKA10 — 10% off</span>
+      <span class="chip">FIRSTRIDE — ₹150 off</span>
+      <span class="chip">ANDAMAN25 — ₹250 flat</span>
+    </div>
+  </div>
+  <div style="flex:1;"></div>
+  <div class="bnav">
+    <button class="nb on" onclick="goSearch()">
+      <svg viewBox="0 0 22 22"><path d="M2 16l2.5-6h13L20 16H2z"/><path d="M5.5 16v2M16.5 16v2"/><path d="M7.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>
+      Book<div class="ndot"></div>
+    </button>
+    <button class="nb" onclick="goBookings()">
+      <svg viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="13" rx="2"/><path d="M7 5V3M15 5V3"/><path d="M6 11h10M6 14.5h6"/></svg>
+      My trips
+    </button>
+  </div>
+</div>
+
+<!-- ════ RESULTS ════ -->
+<div id="pg-results" class="sc">
+  <div class="hdr">
+    <button class="hbk" onclick="goSearch()">←</button>
+    <div><div class="htitle" id="r-title">Port Blair → Havelock</div><div class="hsub" id="r-meta">22 Mar · 2 passengers</div></div>
+  </div>
+  <div class="rstrip" style="font-size:11px;color:var(--t3);">3 ferries available · sorted by departure</div>
+  <div class="flist">
+    <!-- Nautika Pride -->
+    <div class="fc" onclick="goSeats('Nautika Pride','06:00','08:30',1650,42,'pride')">
+      <div class="fctop">
+        <div><div class="fn">Nautika Pride</div><div class="fs">High-speed · Upper + Main deck · 400 seats</div></div>
+        <span class="bdg bdgy">Popular</span>
+      </div>
+      <div class="fctimes">
+        <span class="ft">06:00</span>
+        <div class="fmid"><div class="fdur">2h 30m</div><div class="fln"><div class="fdot" style="left:0;"></div><div class="fdot" style="right:0;"></div></div></div>
+        <span class="ft">08:30</span>
+      </div>
+      <div class="fcbot">
+        <div><div class="fpr">₹1,650</div><div class="fpl">per person</div></div>
+        <div style="text-align:right;"><div class="fav">42 seats left</div><button class="selb">Select <svg viewBox="0 0 10 10"><path d="M1 5h8M5.5 2l3 3-3 3"/></svg></button></div>
+      </div>
+    </div>
+    <!-- Nautika Pro -->
+    <div class="fc" onclick="goSeats('Nautika Pro','09:30','12:00',1450,18,'pro')">
+      <div class="fctop">
+        <div><div class="fn">Nautika Pro</div><div class="fs">Ferry · Main deck · 280 seats</div></div>
+        <span style="font-size:10px;color:var(--rd);font-weight:700;flex-shrink:0;margin-left:8px;">Only 18 left</span>
+      </div>
+      <div class="fctimes">
+        <span class="ft">09:30</span>
+        <div class="fmid"><div class="fdur">2h 30m</div><div class="fln"><div class="fdot" style="left:0;"></div><div class="fdot" style="right:0;"></div></div></div>
+        <span class="ft">12:00</span>
+      </div>
+      <div class="fcbot">
+        <div><div class="fpr">₹1,450</div><div class="fpl">per person</div></div>
+        <div style="text-align:right;"><div class="fav" style="color:var(--rd);">Filling fast</div><button class="selb">Select <svg viewBox="0 0 10 10"><path d="M1 5h8M5.5 2l3 3-3 3"/></svg></button></div>
+      </div>
+    </div>
+    <!-- Nautika -->
+    <div class="fc" onclick="goSeats('Nautika','14:00','16:30',1350,65,'nautika')">
+      <div class="fctop">
+        <div><div class="fn">Nautika</div><div class="fs">Ferry · Main deck · 250 seats</div></div>
+        <span class="bdg bdgb">Budget pick</span>
+      </div>
+      <div class="fctimes">
+        <span class="ft">14:00</span>
+        <div class="fmid"><div class="fdur">2h 30m</div><div class="fln"><div class="fdot" style="left:0;"></div><div class="fdot" style="right:0;"></div></div></div>
+        <span class="ft">16:30</span>
+      </div>
+      <div class="fcbot">
+        <div><div class="fpr">₹1,350</div><div class="fpl">per person</div></div>
+        <div style="text-align:right;"><div class="fav">65 seats left</div><button class="selb">Select <svg viewBox="0 0 10 10"><path d="M1 5h8M5.5 2l3 3-3 3"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SEATS ════ -->
+<div id="pg-seats" class="sc">
+  <div class="hdr">
+    <button class="hbk" onclick="show('pg-results')">←</button>
+    <div><div class="htitle" id="sf-name">Nautika Pride</div><div class="hsub">Select <span id="s-need">2</span> seat(s)</div></div>
+  </div>
+  <div class="vtabs" id="vtabs"></div>
+  <div class="slegr">
+    <div class="sleg"><div class="sld" style="background:var(--av-bg);border-color:var(--av-bd);"></div>Available</div>
+    <div class="sleg"><div class="sld" style="background:var(--sl-bg);border-color:var(--sl-bd);"></div>Selected</div>
+    <div class="sleg"><div class="sld" style="background:var(--tk-bg);border-color:var(--tk-bd);"></div>Taken</div>
+  </div>
+  <div class="dkwrap" id="dk-area"></div>
+  <div class="ssum">
+    <div class="ssrow">
+      <div class="ssi" id="ss-info">No seats selected<strong id="ss-seats"></strong></div>
+      <div class="ssp" id="ss-price">₹0</div>
+    </div>
+    <div class="ssn" id="ss-need">Select 2 more seat(s)</div>
+  </div>
+  <div class="scta">
+    <button class="byel" id="cont-btn" onclick="goPax()" style="opacity:.3;pointer-events:none;">
+      Continue to passenger details
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#071529" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.5h9M7 3l3.5 3.5L7 10"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ════ PASSENGER ════ -->
+<div id="pg-pax" class="sc">
+  <div class="hdr">
+    <button class="hbk" onclick="show('pg-seats')">←</button>
+    <div><div class="htitle">Passenger details</div><div class="hsub" id="p-sub">2 passengers</div></div>
+  </div>
+  <div class="fbody" id="form-body"></div>
+</div>
+
+<!-- ════ CONFIRM ════ -->
+<div id="pg-confirm" class="sc">
+  <div class="hdr"><div class="logo">Go<span>Nautika</span></div></div>
+  <div class="cwrap">
+    <div class="cicon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14l7 7L24 7" stroke="#071529" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div style="font-size:19px;font-weight:700;color:var(--t1);margin-bottom:4px;">Booking confirmed!</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:16px;text-align:center;">Tickets sent to your email and SMS.</div>
+    <div class="tcard">
+      <div class="trt" id="c-rt">Port Blair → Havelock Island</div>
+      <div class="tgrid">
+        <div><div class="tlbl">Vessel</div><div class="tval" id="c-vessel">Nautika Pride</div></div>
+        <div><div class="tlbl">Date</div><div class="tval" id="c-date">22 Mar 2026</div></div>
+        <div><div class="tlbl">Departure</div><div class="tval" id="c-dep">06:00</div></div>
+        <div><div class="tlbl">Seats</div><div class="tval" id="c-seats">—</div></div>
+        <div><div class="tlbl">Booking ref</div><div class="tval" id="c-ref">NK2603221</div></div>
+        <div><div class="tlbl">Passengers</div><div class="tval" id="c-pax">2</div></div>
+      </div>
+      <div class="barcode" id="bc"></div>
+    </div>
+    <div class="cacts">
+      <button class="bout" style="flex:1;">Download PDF</button>
+      <button class="byel" style="flex:1;" onclick="goSearch()">Back to home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ BOOKINGS ════ -->
+<div id="pg-bookings" class="sc">
+  <div class="hdr">
+    <div class="logo">Go<span>Nautika</span></div>
+    <div style="margin-left:auto;font-size:14px;font-weight:700;color:var(--t1);">My trips</div>
+  </div>
+  <div class="bklist">
+    <div class="bkcard">
+      <div class="bktop">
+        <div><div class="bkr">Port Blair → Havelock</div><div class="bkm">22 Mar · 06:00 · Nautika Pride</div></div>
+        <span class="stp stok">Confirmed</span>
+      </div>
+      <div class="bkbot"><span class="bkpax">2 pax · 1A, 2A</span><span class="bkprice">₹3,599</span><button class="bkvw" onclick="showConf()">View</button></div>
+    </div>
+    <div class="bkcard">
+      <div class="bktop">
+        <div><div class="bkr">Havelock → Neil Island</div><div class="bkm">18 Mar · 10:00 · Nautika Pro</div></div>
+        <span class="stp stok">Confirmed</span>
+      </div>
+      <div class="bkbot"><span class="bkpax">1 pax · 5D</span><span class="bkprice">₹1,549</span><button class="bkvw">View</button></div>
+    </div>
+    <div class="bkcard">
+      <div class="bktop">
+        <div><div class="bkr">Neil Island → Port Blair</div><div class="bkm">10 Mar · 13:00 · Nautika</div></div>
+        <span class="stp stpd">Pending</span>
+      </div>
+      <div class="bkbot"><span class="bkpax">3 pax · 8A, 8B, 9A</span><span class="bkprice">₹4,149</span><button class="bkvw">View</button></div>
+    </div>
+  </div>
+  <div style="flex:1;"></div>
+  <div class="bnav">
+    <button class="nb" onclick="goSearch()">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l2.5-6h13L20 16H2z"/><path d="M5.5 16v2M16.5 16v2"/><path d="M7.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>
+      Book
+    </button>
+    <button class="nb on">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="16" height="13" rx="2"/><path d="M7 5V3M15 5V3"/><path d="M6 11h10M6 14.5h6"/></svg>
+      My trips<div class="ndot"></div>
+    </button>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+<script>
+// ── DATA ──
+const PORTS=[{c:'PBL',n:'Port Blair'},{c:'HVL',n:'Havelock Island'},{c:'NLI',n:'Neil Island'}];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WDS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DNS=['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+// Vessel config: which decks each vessel has
+const VESSELS={
+  pride:{name:'Nautika Pride',decks:['upper','main']},
+  pro:{name:'Nautika Pro',decks:['main']},
+  nautika:{name:'Nautika',decks:['main']}
+};
+
+// Pre-taken seats per vessel+deck key
+const TAKEN={
+  pride_upper:new Set(['1A','2A','3B','4A','5B','6B','7A','3C','4D','5E','6C','7D','3F','4G','5H','6G','7F','1I','2J','3I','4J','5I','6J','12A','13B']),
+  pride_main: new Set(['1A','2B','3C','4D','5E','6F','7G','8H','9I','10J','11K','2A','4B','6C','8D','10E','12F','14G','16H','18I','20J','22K','3D','5E','7F','9G','11H','13I','15J','17K','19A','21B','23C']),
+  pro_main:   new Set(['1A','2B','3C','4D','5E','6F','7G','8H','9I','10J','11K','3A','5B','7C','9D','11E','13F','15G','17H','19I','21J','23K','2D','4E','6F','8G','10H','12I','14J','16K']),
+  nautika_main:new Set(['2A','4B','6C','8D','10E','12F','14G','16H','18I','20J','22K','1B','3C','5D','7E','9F','11G','13H','15I','17J','19K','21A','23B'])
+};
+
+// ── STATE ──
+let fi=0,ti=1,pax=2,trip='one';
+let depDate={y:2026,m:2,d:22},retDate=null;
+let calView={y:2026,m:2},calTarget=null,openDD=null;
+let cf={},selSeats=[],curDeck='upper',curVessel='pride';
+
+// ── NAVIGATION ──
+function show(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function goSearch(){closeAll();show('pg-search');}
+function goBookings(){show('pg-bookings');}
+function showConf(){show('pg-confirm');}
+function closeAll(){closeDD();closeCal();}
+function closeDD(){if(openDD){document.getElementById(openDD+'-menu').style.display='none';openDD=null;}}
+function closeCal(){['dep-cal','ret-cal'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});calTarget=null;}
+
+// ── TRIP TOGGLE ──
+function setTrip(t){trip=t;document.getElementById('ow').classList.toggle('on',t==='one');document.getElementById('rtb').classList.toggle('on',t==='ret');document.getElementById('ret-box').classList.toggle('dim',t==='one');}
+
+// ── PAX ──
+function chPax(d){pax=Math.max(1,Math.min(8,pax+d));document.getElementById('pnum').textContent=pax;}
+
+// ── DROPDOWNS ──
+function buildDD(w){
+  const menu=document.getElementById(w+'-menu');
+  const other=w==='f'?ti:fi;
+  menu.innerHTML='';
+  PORTS.forEach((p,i)=>{
+    if(i===other)return;
+    const cur=w==='f'?fi:ti;
+    const d=document.createElement('div');
+    d.className='ddi'+(i===cur?' on':'');
+    d.innerHTML=`${p.n}<span class="ddc">${p.c}</span>`;
+    d.onclick=()=>{if(w==='f')fi=i;else ti=i;updatePorts();closeDD();};
+    menu.appendChild(d);
+  });
+}
+function toggleDD(w){
+  if(openDD===w){closeDD();return;}
+  closeCal();if(openDD)closeDD();
+  buildDD(w);
+  document.getElementById(w+'-menu').style.display='block';
+  openDD=w;
+}
+function updatePorts(){
+  document.getElementById('fcode').textContent=PORTS[fi].c;
+  document.getElementById('fname').textContent=PORTS[fi].n;
+  document.getElementById('tcode').textContent=PORTS[ti].c;
+  document.getElementById('tname').textContent=PORTS[ti].n;
+}
+function swapPorts(){[fi,ti]=[ti,fi];updatePorts();}
+
+// ── CALENDAR ──
+function openCal(w){
+  if(w==='ret'&&trip==='one')return;
+  closeCal();closeDD();calTarget=w;
+  const d=w==='dep'?depDate:(retDate||depDate);
+  calView={y:d.y,m:d.m};
+  renderCal(w);
+  document.getElementById(w+'-cal').style.display='block';
+}
+function renderCal(w){
+  const el=document.getElementById(w+'-cal');
+  const{y,m}=calView;
+  const today=new Date();
+  const fd=new Date(y,m,1).getDay();
+  const dim=new Date(y,m+1,0).getDate();
+  const sel=w==='dep'?depDate:retDate;
+  let h=`<div class="calhdr"><button class="calnv" onclick="mvCal(-1,'${w}')">‹</button><span class="calmo">${MONTHS[m]} ${y}</span><button class="calnv" onclick="mvCal(1,'${w}')">›</button></div>`;
+  h+=`<div class="cdns">${DNS.map(d=>`<div class="cdn">${d}</div>`).join('')}</div><div class="ccs">`;
+  for(let i=0;i<fd;i++)h+=`<div class="cc cce"></div>`;
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(y,m,d);
+    const past=dt<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isToday=today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d;
+    const isSel=sel&&sel.y===y&&sel.m===m&&sel.d===d;
+    let cl='cc';
+    if(past)cl+=' ccp';
+    if(isToday)cl+=' cctoday';
+    if(isSel)cl+=' ccsel';
+    h+=`<div class="${cl}"${!past?` onclick="pickDate(${d},${m},${y},'${w}')"`:''} >${d}</div>`;
+  }
+  h+='</div>';el.innerHTML=h;
+}
+function mvCal(dir,w){calView.m+=dir;if(calView.m<0){calView.m=11;calView.y--;}if(calView.m>11){calView.m=0;calView.y++;}renderCal(w);}
+function pickDate(d,m,y,w){
+  if(w==='dep')depDate={y,m,d};else retDate={y,m,d};
+  updateDateLabels();closeCal();
+}
+function updateDateLabels(){
+  const o=new Date(depDate.y,depDate.m,depDate.d);
+  document.getElementById('dep-val').textContent=depDate.d+' '+MS[depDate.m]+', '+WDS[o.getDay()];
+  if(retDate){const r=new Date(retDate.y,retDate.m,retDate.d);document.getElementById('ret-val').textContent=retDate.d+' '+MS[retDate.m]+', '+WDS[r.getDay()];}
+  else document.getElementById('ret-val').textContent='Add date';
+}
+
+// ── RESULTS ──
+function goResults(){
+  closeAll();
+  document.getElementById('r-title').textContent=PORTS[fi].n+' → '+PORTS[ti].n;
+  document.getElementById('r-meta').textContent=depDate.d+' '+MS[depDate.m]+' · '+pax+' passenger'+(pax>1?'s':'');
+  show('pg-results');
+}
+
+// ── SEATS ──
+function goSeats(name,dep,arr,price,avail,vk,back){
+  if(!back){cf={name,dep,arr,price,avail,vk};selSeats=[];curVessel=vk;}
+  const v=VESSELS[cf.vk];
+  curDeck=v.decks[0];
+  document.getElementById('sf-name').textContent=cf.name;
+  document.getElementById('s-need').textContent=pax;
+  // Build deck tabs
+  const tb=document.getElementById('vtabs');tb.innerHTML='';
+  v.decks.forEach((dk,i)=>{
+    const b=document.createElement('button');
+    b.className='vtab'+(i===0?' on':'');
+    b.textContent=dk==='upper'?'Upper deck':'Main deck';
+    b.onclick=()=>{curDeck=dk;document.querySelectorAll('.vtab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderDeck();};
+    tb.appendChild(b);
+  });
+  renderDeck();updateSeatSummary();
+  show('pg-seats');
+}
+
+// Build a seat element string
+function seatEl(sid){
+  const key=cf.vk+'_'+curDeck;
+  const tk=(TAKEN[key]||new Set()).has(sid);
+  const sl=selSeats.includes(sid);
+  let cl='seat';
+  if(tk)cl+=' tk';
+  else if(sl)cl+=' sl';
+  else cl+=' av';
+  const click=!tk?` onclick="toggleSeat('${sid}')"`:'' ;
+  return `<div class="${cl}"${click}>${sid}</div>`;
+}
+function gap(){return`<div class="gap4"></div>`;}
+function bigGap(){return`<div class="gap8"></div>`;}
+function ghost(){return`<div class="seat gs"></div>`;}
+
+function renderDeck(){
+  const area=document.getElementById('dk-area');
+  area.innerHTML=`<div class="dkscroll">${curDeck==='upper'?buildUpper():buildMain()}</div>`;
+}
+
+/* ──────────────────────────────────────────────────
+   UPPER DECK — exact layout from image:
+   Left:   rows 1-13  cols A,B
+   Mid-L:  rows 3-11  cols C,D,E  (rows 1-2 and 12-13 = ghost)
+   Mid-R:  rows 3-11  cols F,G,H  (rows 1-2 and 12-13 = ghost)
+   Right:  rows 1-13  cols I,J
+   Bottom extras: 12A,12B + 12I,12J  and 13A,13B + 13I,13J
+   ────────────────────────────────────────────────── */
+function buildUpper(){
+  let h=`<div class="dklbl">Upper Deck</div>`;
+  // Column headers
+  h+=`<div class="colhdr" style="margin-left:18px;">
+    <div class="ch">A</div><div class="ch">B</div>${gap()}
+    <div class="ch">C</div><div class="ch">D</div><div class="ch">E</div>${gap()}
+    <div class="ch">F</div><div class="ch">G</div><div class="ch">H</div>${gap()}
+    <div class="ch">I</div><div class="ch">J</div>
+  </div>`;
+
+  for(let r=1;r<=13;r++){
+    const mid=r>=3&&r<=11;
+    h+=`<div class="srow"><span class="rlbl">${r}</span>`;
+    h+=seatEl(r+'A')+seatEl(r+'B')+gap();
+    h+=(mid?seatEl(r+'C')+seatEl(r+'D')+seatEl(r+'E'):ghost()+ghost()+ghost())+gap();
+    h+=(mid?seatEl(r+'F')+seatEl(r+'G')+seatEl(r+'H'):ghost()+ghost()+ghost())+gap();
+    h+=seatEl(r+'I')+seatEl(r+'J');
+    h+='</div>';
+  }
+  return h;
+}
+
+/* ──────────────────────────────────────────────────
+   MAIN DECK — exact layout from image:
+   Section 1 (Left):   cols A,B,C — rows 1-24
+   Section 2 (Mid-L):  cols D,E,F — rows 1-9, [gap rows 10-15 = store/stairs], rows 16-24
+   Section 3 (Mid-R):  cols G,H,I — rows 1-9, [gap rows 10-15], rows 16-24
+   Section 4 (Right):  cols J,K   — rows 1-9, [gap rows 10-15], rows 16-24
+   Note: far-right has lowercase i col rows 1-9 → we call that col "I2" displayed as "i"
+   Actually from image: Right block is J,K for most rows
+   ────────────────────────────────────────────────── */
+function buildMain(){
+  let h=`<div class="dklbl">Main Deck</div>`;
+  h+=`<div class="colhdr" style="margin-left:18px;">
+    <div class="ch">A</div><div class="ch">B</div><div class="ch">C</div>${gap()}
+    <div class="ch">D</div><div class="ch">E</div><div class="ch">F</div>${gap()}
+    <div class="ch">G</div><div class="ch">H</div><div class="ch">I</div>${gap()}
+    <div class="ch">J</div><div class="ch">K</div>
+  </div>`;
+
+  for(let r=1;r<=24;r++){
+    const gapZone=r>=10&&r<=15; // store/stairs in middle sections
+    h+=`<div class="srow"><span class="rlbl">${r}</span>`;
+    // A-B-C always present
+    h+=seatEl(r+'A')+seatEl(r+'B')+seatEl(r+'C')+gap();
+    // D-E-F: gap zone rows 10-15
+    h+=(gapZone?ghost()+ghost()+ghost():seatEl(r+'D')+seatEl(r+'E')+seatEl(r+'F'))+gap();
+    // G-H-I: gap zone rows 10-15
+    h+=(gapZone?ghost()+ghost()+ghost():seatEl(r+'G')+seatEl(r+'H')+seatEl(r+'I'))+gap();
+    // J-K: gap zone rows 10-15
+    h+=(gapZone?ghost()+ghost():seatEl(r+'J')+seatEl(r+'K'));
+    h+='</div>';
+  }
+  return h;
+}
+
+function toggleSeat(sid){
+  const idx=selSeats.indexOf(sid);
+  if(idx>-1)selSeats.splice(idx,1);
+  else if(selSeats.length<pax)selSeats.push(sid);
+  renderDeck();updateSeatSummary();
+}
+function updateSeatSummary(){
+  const bp=cf.price||1650;
+  const tot=selSeats.length*bp;
+  const need=pax-selSeats.length;
+  const inf=document.getElementById('ss-info');
+  inf.innerHTML=selSeats.length===0?'No seats selected':`${selSeats.length} of ${pax} selected<strong>${selSeats.join(', ')}</strong>`;
+  document.getElementById('ss-price').textContent='₹'+tot.toLocaleString('en-IN');
+  document.getElementById('ss-need').textContent=need>0?`Select ${need} more seat(s)`:'All seats selected — ready to continue';
+  const btn=document.getElementById('cont-btn');
+  const rdy=selSeats.length===pax;
+  btn.style.opacity=rdy?'1':'0.3';btn.style.pointerEvents=rdy?'auto':'none';
+}
+
+// ── PASSENGER ──
+function goPax(){
+  const bp=cf.price||1650;
+  const base=selSeats.length*bp;
+  const total=base+200+99;
+  document.getElementById('p-sub').textContent=pax+' passenger'+(pax>1?'s':'');
+  let h='';
+  for(let i=1;i<=pax;i++){
+    h+=`<div class="fsec"><div class="fst">Passenger ${i}</div>
+    <div class="r2">
+      <div class="ig"><div class="igl">First name</div><input type="text" placeholder="First name"></div>
+      <div class="ig"><div class="igl">Last name</div><input type="text" placeholder="Last name"></div>
+    </div></div>`;
+  }
+  h+=`<div class="fsec"><div class="fst">Contact</div>
+  <div class="ig"><div class="igl">Mobile</div><input type="tel" placeholder="+91 98765 43210"></div>
+  <div class="ig"><div class="igl">Email</div><input type="email" placeholder="email@example.com"></div>
+  </div>
+  <div class="fsec"><div class="fst">Fare summary</div>
+  <div class="farebox">
+    <div class="fr"><span>Base fare (${pax} × ₹${bp.toLocaleString('en-IN')})</span><span>₹${base.toLocaleString('en-IN')}</span></div>
+    <div class="fr"><span>Port fees</span><span>₹200</span></div>
+    <div class="fr"><span>Convenience fee</span><span>₹99</span></div>
+    <div class="fr tot"><span>Total payable</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+  </div>
+  <button class="byel" onclick="goConfirm()">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#071529" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="4" width="9" height="7" rx="1.5"/><path d="M4.5 4V3a2 2 0 0 1 4 0v1"/></svg>
+    Pay ₹${total.toLocaleString('en-IN')} and confirm
+  </button></div>`;
+  document.getElementById('form-body').innerHTML=h;
+  show('pg-pax');
+}
+
+// ── CONFIRM ──
+function goConfirm(){
+  document.getElementById('c-rt').textContent=PORTS[fi].n+' → '+PORTS[ti].n;
+  document.getElementById('c-vessel').textContent=cf.name||'Nautika Pride';
+  document.getElementById('c-dep').textContent=cf.dep||'06:00';
+  document.getElementById('c-seats').textContent=selSeats.length?selSeats.join(', '):'1A, 2A';
+  document.getElementById('c-pax').textContent=pax;
+  document.getElementById('c-date').textContent=depDate.d+' '+MS[depDate.m]+' '+depDate.y;
+  document.getElementById('c-ref').textContent='NK'+Date.now().toString().slice(-7);
+  const bc=document.getElementById('bc');bc.innerHTML='';
+  for(let i=0;i<55;i++){const b=document.createElement('div');b.className='bbar';b.style.flex=(0.4+Math.random()*1.6).toFixed(2);bc.appendChild(b);}
+  show('pg-confirm');
+}
+
+// ── CLOSE ON OUTSIDE CLICK ──
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.ddw'))closeDD();
+  if(!e.target.closest('.dateb'))closeCal();
+});
+</script>
+</body>
+</html>
